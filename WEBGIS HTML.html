@@ -1,0 +1,99 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <meta charset="utf-8">
+    <title>Praktikum WEBGIS - Pulau Samosir</title>
+
+    <link rel="stylesheet" href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"/>
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+
+    <style>
+        body { margin: 0; }
+        #map { height: 100vh; }
+
+        /* =========================
+           ZOOM CONTROL CUSTOM
+        ========================= */
+        .leaflet-control-zoom {
+            border-radius: 8px;
+            overflow: hidden;
+            border: 2px solid rgba(0,0,0,0.2);
+        }
+
+        .leaflet-control-zoom a {
+            width: 45px;
+            height: 45px;
+            line-height: 45px;
+            font-size: 20px;
+            background-color: white;
+            color: #2c3e50;
+        }
+
+        .leaflet-control-zoom a:hover {
+            background-color: #27ae60; /* Warna hijau menyesuaikan tema pulau */
+            color: white;
+        }
+    </style>
+</head>
+
+<body>
+<div id="map"></div>
+
+<script>
+    // ==========================================
+    // MAP SETUP (Fokus ke Pulau Samosir)
+    // ==========================================
+    // SetView menggunakan koordinat tengah Pulau Samosir [Lat, Lng]
+    var map = L.map('map', {
+        zoomControl: false 
+    }).setView([2.630, 98.780], 11); 
+
+    // Kontrol zoom manual dipindah ke pojok kiri atas
+    L.control.zoom({
+        position: 'topleft'
+    }).addTo(map);
+
+    // Basemap (Menggunakan Voyager agar kontras dengan ikon hijau)
+    L.tileLayer('https://{s}.basemaps.cartocdn.com/rastertiles/voyager/{z}/{x}/{y}{r}.png', {
+        maxZoom: 19,
+        attribution: '&copy; OpenStreetMap contributors'
+    }).addTo(map);
+
+    // =========================
+    // KONFIGURASI ICON PULAU
+    // =========================
+    var ukuran = 50;
+    
+    // Ikon representasi Pulau (Mountain/Nature)
+    var iconSamosir = L.divIcon({
+        html: `<i class="fa-solid fa-mountain-sun" style="color:#27ae60; font-size:${ukuran}px; text-shadow: 2px 2px 5px rgba(0,0,0,0.3);"></i>`,
+        className: '',
+        iconSize: [ukuran, ukuran],
+        iconAnchor: [ukuran/2, ukuran]
+    });
+
+    // =========================
+    // MARKER LOKASI DI SAMOSIR
+    // =========================
+
+    // 1. Titik di Pangururan (Barat Pulau)
+    L.marker([2.610, 98.705], {icon: iconSamosir})
+        .addTo(map)
+        .bindPopup("<b>Kota Pangururan</b><br>Gerbang utama masuk Pulau Samosir via darat.");
+
+    // 2. Titik di Tomok (Timur Pulau)
+    L.marker([2.655, 98.855], {icon: iconSamosir})
+        .addTo(map)
+        .bindPopup("<b>Wisata Tomok</b><br>Pusat sejarah makam Raja Sidabutar dan patung Sigale-gale.");
+
+    // 3. Titik di Simanindo (Utara Pulau)
+    L.marker([2.735, 98.765], {icon: iconSamosir})
+        .addTo(map)
+        .bindPopup("<b>Simanindo</b><br>Museum Huta Bolon dan pertunjukan seni budaya.");
+
+</script>
+
+</body>
+</html>
